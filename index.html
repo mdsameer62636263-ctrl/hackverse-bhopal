@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f6b5c">
+  <meta name="description" content="Practical health information, emergency contacts and nearby care, thoughtfully brought together.">
+  <title>CareBridge</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/carebot-knowledge.js" defer></script>
+  <script src="/js/emergency.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/chatbot.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="CareBridge home">
+        <img src="/assets/mark.svg" width="42" height="42" alt="">
+        <span><strong>CareBridge</strong><small data-i18n="tagline">Health for Everyone</small></span>
+      </a>
+      <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="primary-nav" data-i18n-aria="menuOpen" aria-label="Open navigation">☰</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#emergency" data-i18n="navEmergency">Emergency</a>
+        <a href="#first-aid" data-i18n="navFirstAid">First Aid</a>
+        <a href="#health" data-i18n="navHealth">Health</a>
+        <a href="#nearby" data-i18n="navNearby">Nearby care</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+      </nav>
+      <div class="header-actions">
+        <label class="sr-only" for="language-select" data-i18n="languageLabel">Choose language</label>
+        <select id="language-select" class="language-select" aria-label="Choose language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="hinglish">Hinglish</option>
+        </select>
+        <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">◐</button>
+        <button id="auth-open" class="button button-outline button-small" type="button" data-i18n="signIn">Sign in</button>
+        <span id="session-indicator" class="session-indicator" hidden></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span><span data-i18n="welcomeEyebrow">Care, information and support — all in one place</span></p>
+        <h1 data-i18n="welcomeTitle">A healthier tomorrow starts with a little support.</h1>
+        <p class="hero-intro" data-i18n="welcomeText">Find practical health guidance, important emergency contacts and a path to nearby care. Use the essentials even when you’re offline.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#emergency" data-i18n="emergencyHelp">Get emergency help</a>
+          <a class="button button-quiet" href="#first-aid" data-i18n="exploreGuides">Explore health guides <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="privacy-note"><span aria-hidden="true">✓</span><span data-i18n="privacyShort">No account needed to access emergency information.</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-center"><img src="/assets/mark.svg" alt="" width="80" height="80"><span>Care<br>connects us</span></div>
+        <div class="float-card float-card-top"><span class="float-icon">✚</span><span><b>112</b><small data-i18n="allEmergencies">All emergencies</small></span></div>
+        <div class="float-card float-card-bottom"><span class="float-icon mint-icon">♡</span><span><b data-i18n="careForAll">Care for all</b><small data-i18n="healthAtHand">Health, within reach</small></span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip section-wrap" aria-label="CareBridge information">
+      <div><span class="trust-icon">◉</span><span data-i18n="trustOffline">Emergency basics available offline</span></div>
+      <div><span class="trust-icon">⌖</span><span data-i18n="trustLocation">Location is always your choice</span></div>
+      <div><span class="trust-icon">♡</span><span data-i18n="trustInclusive">Made for everyone</span></div>
+    </section>
+
+    <section id="emergency" class="content-section section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="emergencyEyebrow">Here when you need us</p><h2 data-i18n="emergencyTitle">Emergency help</h2></div>
+        <p data-i18n="emergencyIntro">If someone is in immediate danger, contact local emergency services. Choose a number below to review and start a call from your device.</p>
+      </div>
+      <div id="emergency-cards" class="emergency-grid"></div>
+      <p class="caution-callout"><span aria-hidden="true">!</span><span data-i18n="emergencyCaution">CareBridge does not contact emergency services for you. Calls require a phone or calling app and may not work without network coverage.</span></p>
+    </section>
+
+    <section id="first-aid" class="content-section soft-section">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow" data-i18n="firstAidEyebrow">Small steps, safer moments</p><h2 data-i18n="firstAidTitle">First aid basics</h2></div>
+          <p data-i18n="firstAidIntro">These general tips are for awareness, not a substitute for professional care or certified first-aid training.</p>
+        </div>
+        <div id="first-aid-cards" class="guide-grid"></div>
+      </div>
+    </section>
+
+    <section id="health" class="content-section section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="healthEyebrow">Everyday wellbeing</p><h2 data-i18n="healthTitle">Health awareness</h2></div>
+        <p data-i18n="healthIntro">Simple, practical information to help you make informed choices and know when to seek help.</p>
+      </div>
+      <div id="health-cards" class="health-grid"></div>
+      <p class="disclaimer"><strong data-i18n="notDiagnosis">Important:</strong> <span data-i18n="disclaimer">CareBridge shares general educational information only. It cannot diagnose, treat or replace advice from a qualified health professional. Seek urgent medical help for severe or worsening symptoms.</span></p>
+    </section>
+
+    <section id="nearby" class="content-section soft-section">
+      <div class="section-wrap nearby-layout">
+        <div class="nearby-copy">
+          <p class="eyebrow" data-i18n="nearbyEyebrow">Help closer to home</p>
+          <h2 data-i18n="nearbyTitle">Find nearby healthcare</h2>
+          <p data-i18n="nearbyIntro">Search for hospitals and clinics using a place name, or choose to share your current location once. Your location is not stored by CareBridge.</p>
+          <div class="location-disclosure"><strong data-i18n="locationBefore">Before you search</strong><p data-i18n="locationDisclosure">Nearby search sends your place or approximate coordinates to OpenStreetMap services to find public listings. It is optional; no continuous tracking is used.</p></div>
+          <div class="location-form">
+            <label for="location-query" data-i18n="locationLabel">Town, village or postcode</label>
+            <div class="search-row"><input id="location-query" type="search" maxlength="120" autocomplete="off" placeholder="e.g. Pune, Maharashtra" data-i18n-placeholder="locationPlaceholder"><button id="search-location" class="button button-primary" type="button" data-i18n="search">Search</button></div>
+            <button id="use-location" class="button button-outline location-button" type="button"><span aria-hidden="true">⌖</span><span data-i18n="useLocation">Use my location once</span></button>
+          </div>
+          <p id="location-status" class="helper-text" role="status" aria-live="polite"></p>
+        </div>
+        <div class="results-panel">
+          <div class="results-header"><h3 data-i18n="resultsTitle">Care near you</h3><span id="results-count" class="results-count"></span></div>
+          <div id="location-results" class="location-results"><p class="empty-state" data-i18n="resultsEmpty">Search by place name to see public healthcare listings.</p></div>
+          <p class="helper-text" data-i18n="resultsLiveOnly">Live listings need an internet connection and may be incomplete or out of date. Call ahead when possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="content-section section-wrap about-section">
+      <div class="about-mark"><img src="/assets/mark.svg" width="68" height="68" alt=""></div>
+      <div class="about-copy"><p class="eyebrow" data-i18n="aboutEyebrow">A bridge to better care</p><h2 data-i18n="aboutTitle">Health information should reach everyone.</h2><p data-i18n="aboutText">CareBridge is a lightweight community resource for basic health awareness, emergency contacts and finding nearby healthcare. It is designed to work on small screens and keep essential guidance available offline.</p>
+        <a href="#privacy" class="text-link" data-i18n="privacyPolicyLink">Read our privacy policy</a>
+      </div>
+    </section>
+
+    <section id="privacy" class="content-section privacy-section">
+      <div class="section-wrap privacy-inner">
+        <div><p class="eyebrow" data-i18n="privacyEyebrow">Your information matters</p><h2 data-i18n="privacyTitle">Privacy, clearly explained</h2></div>
+        <div class="privacy-copy">
+          <p data-i18n="privacyDetails">CareBridge keeps account details (email and an encrypted password hash) only to provide sign-in. Authentication sessions use secure, HttpOnly cookies and are never saved in browser storage. We do not collect health records or continuously track location. Nearby searches share the place you enter or your one-time approximate location with OpenStreetMap services. Essential static guidance can be cached on this device for offline access.</p>
+          <p data-i18n="privacyControls">You may sign out or permanently delete your account at any time from the account menu. Account deletion removes your account and its sessions from this application.</p>
+          <button id="account-open" class="text-link account-link" type="button" data-i18n="accountSettings">Account settings</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-wrap footer-inner"><a class="brand footer-brand" href="#home"><img src="/assets/mark.svg" width="34" height="34" alt=""><span><strong>CareBridge</strong><small data-i18n="tagline">Health for Everyone</small></span></a><p data-i18n="footerDisclaimer">Educational information only. In an emergency, contact local emergency services.</p><div class="footer-status"><span id="connection-dot" class="connection-dot"></span><span id="connection-status" role="status">Online</span></div></div>
+  </footer>
+
+  <button id="sos-button" class="sos-fab" type="button" aria-haspopup="dialog"><span class="sos-pulse" aria-hidden="true"></span><span aria-hidden="true">!</span><span data-i18n="sos">SOS</span></button>
+
+  <dialog id="emergency-dialog" class="modal emergency-modal" aria-labelledby="emergency-dialog-title">
+    <div class="modal-head"><div class="modal-icon emergency-modal-icon" aria-hidden="true">!</div><button class="icon-button modal-close" type="button" data-close-dialog="emergency-dialog" data-i18n-aria="close" aria-label="Close">×</button></div>
+    <h2 id="emergency-dialog-title" data-i18n="sosTitle">Need urgent help?</h2>
+    <p data-i18n="sosDescription">Choose a number to open your device’s calling app. CareBridge will not place a call automatically.</p>
+    <div id="emergency-dialog-options" class="dialog-emergency-list"></div>
+    <section id="call-review" class="call-review" hidden aria-live="polite">
+      <h3 id="call-review-title" tabindex="-1" data-i18n="callReviewTitle">Review your call</h3>
+      <p id="call-review-detail"></p>
+      <a id="call-now" class="button button-danger full-button" href="tel:112" data-i18n="callNow">Continue to call</a>
+      <button id="back-emergency-list" class="button button-outline full-button" type="button" data-i18n="backEmergency">Choose another number</button>
+    </section>
+    <p class="helper-text" data-i18n="sosOffline">If you have no signal, try to reach a nearby trusted person or health facility.</p>
+  </dialog>
+
+  <dialog id="auth-dialog" class="modal auth-modal" aria-labelledby="auth-title">
+    <div class="modal-head"><div class="modal-icon" aria-hidden="true">♡</div><button class="icon-button modal-close" type="button" data-close-dialog="auth-dialog" data-i18n-aria="close" aria-label="Close">×</button></div>
+    <h2 id="auth-title" data-i18n="authTitle">Welcome to CareBridge</h2>
+    <p id="auth-subtitle" class="modal-subtitle" data-i18n="authSubtitle">Sign in to your account, or continue as a guest.</p>
+    <div id="auth-message" class="form-message" role="status" aria-live="polite" hidden></div>
+    <section id="auth-account" hidden>
+      <p class="account-email"><span data-i18n="signedInAs">Signed in as</span> <strong id="account-email"></strong></p>
+      <p id="session-expiry" class="helper-text"></p>
+      <button id="sign-out" class="button button-primary full-button" type="button" data-i18n="signOut">Sign out</button>
+      <button id="delete-account-open" class="button button-danger-quiet full-button" type="button" data-i18n="deleteAccount">Delete account</button>
+    </section>
+    <section id="auth-forms">
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button id="tab-login" class="auth-tab active" type="button" role="tab" aria-selected="true" aria-controls="login-panel" data-mode="login" data-i18n="signIn">Sign in</button>
+        <button id="tab-signup" class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="signup-panel" data-mode="signup" data-i18n="signUp">Create account</button>
+      </div>
+      <form id="login-panel" class="auth-form" novalidate>
+        <label for="login-email" data-i18n="email">Email address</label>
+        <input id="login-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        <label for="login-password" data-i18n="password">Password</label>
+        <div class="password-input"><input id="login-password" name="password" type="password" maxlength="128" autocomplete="current-password" required><button type="button" class="password-toggle" data-toggle-password="login-password" aria-label="Show password" data-i18n-aria="showPassword" data-i18n="showPasswordButton">Show</button></div>
+        <button class="button button-primary full-button form-submit" type="submit" data-i18n="signIn">Sign in</button>
+        <button id="forgot-open" class="text-link centered-link" type="button" data-i18n="forgotPassword">Forgot password?</button>
+      </form>
+      <form id="signup-panel" class="auth-form" hidden novalidate>
+        <label for="signup-email" data-i18n="email">Email address</label>
+        <input id="signup-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        <label for="signup-password" data-i18n="password">Password</label>
+        <div class="password-input"><input id="signup-password" name="password" type="password" maxlength="128" autocomplete="new-password" required aria-describedby="password-requirements strength-text"><button type="button" class="password-toggle" data-toggle-password="signup-password" aria-label="Show password" data-i18n-aria="showPassword" data-i18n="showPasswordButton">Show</button></div>
+        <p id="password-requirements" class="helper-text" data-i18n="passwordRequirements">At least 8 characters, uppercase, lowercase, a number and a special character.</p>
+        <div class="strength-track" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="strength-fill"></span></div>
+        <p id="strength-text" class="strength-label" aria-live="polite"></p>
+        <label for="signup-confirm" data-i18n="confirmPassword">Confirm password</label>
+        <div class="password-input"><input id="signup-confirm" name="confirm" type="password" maxlength="128" autocomplete="new-password" required><button type="button" class="password-toggle" data-toggle-password="signup-confirm" aria-label="Show password" data-i18n-aria="showPassword" data-i18n="showPasswordButton">Show</button></div>
+        <label class="consent-label"><input id="privacy-consent" type="checkbox" required><span data-i18n="privacyConsent">I agree to the privacy notice and understand CareBridge is not an emergency service.</span></label>
+        <button class="button button-primary full-button form-submit" type="submit" data-i18n="createAccount">Create account</button>
+      </form>
+      <button id="guest-continue" class="button button-outline full-button guest-button" type="button" data-i18n="continueGuest">Continue as guest</button>
+    </section>
+    <section id="forgot-panel" hidden>
+      <form id="forgot-form" class="auth-form" novalidate>
+        <label for="forgot-email" data-i18n="email">Email address</label><input id="forgot-email" type="email" maxlength="254" autocomplete="email" required>
+        <button class="button button-primary full-button" type="submit" data-i18n="sendReset">Request password reset</button>
+      </form>
+      <div id="reset-token-wrap" hidden>
+        <label for="reset-token" data-i18n="resetToken">Development reset token</label>
+        <input id="reset-token" type="text" autocomplete="off">
+        <form id="reset-form" class="auth-form">
+          <label for="reset-password" data-i18n="newPassword">New password</label>
+          <div class="password-input"><input id="reset-password" type="password" maxlength="128" autocomplete="new-password" required><button type="button" class="password-toggle" data-toggle-password="reset-password" aria-label="Show password" data-i18n-aria="showPassword" data-i18n="showPasswordButton">Show</button></div>
+          <button class="button button-primary full-button" type="submit" data-i18n="resetPassword">Reset password</button>
+        </form>
+      </div>
+      <button id="back-to-login" class="text-link centered-link" type="button" data-i18n="backToSignIn">Back to sign in</button>
+    </section>
+    <section id="delete-panel" hidden>
+      <p data-i18n="deleteConfirmText">This permanently deletes your account and signs you out. This cannot be undone.</p>
+      <form id="delete-form" class="auth-form">
+        <label for="delete-password" data-i18n="confirmWithPassword">Enter your password to confirm</label>
+        <div class="password-input"><input id="delete-password" type="password" autocomplete="current-password" required><button type="button" class="password-toggle" data-toggle-password="delete-password" aria-label="Show password" data-i18n-aria="showPassword" data-i18n="showPasswordButton">Show</button></div>
+        <button class="button button-danger full-button" type="submit" data-i18n="confirmDelete">Permanently delete account</button>
+      </form>
+      <button id="cancel-delete" class="text-link centered-link" type="button" data-i18n="cancel">Cancel</button>
+    </section>
+  </dialog>
+
+  <button id="carebot-launcher" class="carebot-launcher" type="button" aria-expanded="false" aria-controls="carebot-window" data-i18n-aria="carebotOpen">
+    <span class="carebot-launcher-icon" aria-hidden="true">✦</span>
+    <span data-i18n="carebotName">CareBot</span>
+  </button>
+  <section id="carebot-window" class="carebot-window" role="dialog" aria-modal="false" aria-labelledby="carebot-title" hidden>
+    <header class="carebot-header">
+      <div class="carebot-brand">
+        <span class="carebot-avatar" aria-hidden="true">✦</span>
+        <span><strong id="carebot-title" data-i18n="carebotName">CareBot</strong><small data-i18n="carebotSubtitle">Your Healthcare Assistant</small></span>
+      </div>
+      <div class="carebot-controls">
+        <button id="carebot-minimize" class="carebot-control" type="button" data-i18n-aria="carebotMinimize" aria-label="Minimize chat">−</button>
+        <button id="carebot-maximize" class="carebot-control" type="button" aria-pressed="false" data-i18n-aria="carebotMaximize" aria-label="Maximize chat">□</button>
+        <button id="carebot-close" class="carebot-control" type="button" data-i18n-aria="carebotClose" aria-label="Close chat">×</button>
+      </div>
+    </header>
+    <div id="carebot-body" class="carebot-body">
+      <p id="carebot-disclaimer" class="carebot-disclaimer" data-i18n="carebotDisclaimer">General education only. Not a diagnosis or a replacement for a healthcare professional. If AI is enabled, your message and recent chat context are sent to the AI provider; CareBridge does not save conversations. Don’t share private details.</p>
+      <div id="carebot-messages" class="carebot-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="CareBot conversation"></div>
+      <div id="carebot-suggestions" class="carebot-suggestions" data-i18n-aria="carebotSuggestedQuestions" aria-label="Suggested questions"></div>
+      <div id="carebot-typing" class="carebot-typing" role="status" aria-live="polite" hidden>
+        <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span data-i18n="carebotTyping">CareBot is thinking…</span>
+      </div>
+      <div class="carebot-compose-wrap">
+        <form id="carebot-form" class="carebot-compose">
+          <label class="sr-only" for="carebot-input" data-i18n="carebotInputLabel">Ask CareBot a question</label>
+          <textarea id="carebot-input" rows="1" maxlength="1000" required placeholder="Type a health question…" data-i18n-placeholder="carebotPlaceholder"></textarea>
+          <button id="carebot-send" class="carebot-send" type="submit" data-i18n-aria="carebotSend" aria-label="Send message">↑</button>
+        </form>
+        <div class="carebot-compose-meta"><span data-i18n="carebotPrivacy">Messages aren’t saved.</span><button id="carebot-clear" type="button" class="carebot-clear" data-i18n="carebotClear">Clear chat</button></div>
+      </div>
+    </div>
+    <p id="carebot-minimized-label" class="sr-only" data-i18n="carebotMinimized">Chat is minimized.</p>
+  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

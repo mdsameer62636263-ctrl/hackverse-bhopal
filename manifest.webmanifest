@@ -1,0 +1,11 @@
+{
+  "name": "CareBridge — Health for Everyone",
+  "short_name": "CareBridge",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5faf8",
+  "theme_color": "#0f6b5c",
+  "icons": [
+    { "src": "/assets/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
